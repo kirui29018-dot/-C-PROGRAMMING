@@ -1,0 +1,38 @@
+
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main() {
+    int chain[3][5][10];
+    int totalOccupied = 0;
+
+    srand(time(0));
+
+    // Assign random occupancy to all rooms
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 5; j++) {
+            for (int k = 0; k < 10; k++) {
+                chain[i][j][k] = rand() % 2;
+
+                if (chain[i][j][k] == 1) {
+                    totalOccupied++;
+                }
+            }
+        }
+    }
+
+    // Display total occupied rooms
+    cout << "===== HOTEL CHAIN OCCUPANCY REPORT =====" << endl;
+
+    cout << "Total Branches: 3" << endl;
+    cout << "Floors per Branch: 5" << endl;
+    cout << "Rooms per Floor: 10" << endl;
+
+    cout << "\nTotal Rooms: " << 3 * 5 * 10 << endl;
+    cout << "Total Occupied Rooms: " << totalOccupied << endl;
+    cout << "Total Vacant Rooms: " << (150 - totalOccupied) << endl;
+
+    return 0;
+}
