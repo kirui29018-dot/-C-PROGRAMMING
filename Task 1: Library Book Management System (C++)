@@ -1,0 +1,64 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Book {
+private:
+    string bookTitle;
+    string author;
+    int copiesAvailable;
+
+public:
+    // Function to input book details
+    void inputDetails() {
+        cout << "Enter Book Title: ";
+        getline(cin, bookTitle);
+
+        cout << "Enter Author Name: ";
+        getline(cin, author);
+
+        cout << "Enter Number of Copies Available: ";
+        cin >> copiesAvailable;
+    }
+
+    // Function to borrow a book
+    void borrowBook() {
+        if (copiesAvailable > 0) {
+            copiesAvailable--;
+            cout << "\nBook borrowed successfully!" << endl;
+        }
+        else {
+            cout << "\nSorry, no copies available!" << endl;
+        }
+    }
+
+    // Function to display book details
+    void displayDetails() {
+        cout << "\n===== BOOK DETAILS =====" << endl;
+        cout << "Book Title: " << bookTitle << endl;
+        cout << "Author: " << author << endl;
+        cout << "Copies Available: " << copiesAvailable << endl;
+    }
+};
+
+int main() {
+    // Create an object of the Book class
+    Book book1;
+
+    // Input book details
+    book1.inputDetails();
+
+    // Display original book details
+    cout << "\nBefore Borrowing:";
+    book1.displayDetails();
+
+    // Borrow a book
+    book1.borrowBook();
+
+    // Display updated book details
+    cout << "\nAfter Borrowing:";
+    book1.displayDetails();
+
+    return 0;
+}
