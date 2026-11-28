@@ -1,0 +1,44 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class RoomBooking {
+private:
+    string guestName;
+    int roomNumber;
+    int numberOfDays;
+
+public:
+    // Constructor
+    RoomBooking(string name, int room, int days) {
+        guestName = name;
+        roomNumber = room;
+        numberOfDays = days;
+
+        cout << "\nRoom booking confirmed!" << endl;
+    }
+
+    // Function to display booking details
+    void displayBooking() {
+        cout << "\n===== HOTEL BOOKING DETAILS =====" << endl;
+        cout << "Guest Name: " << guestName << endl;
+        cout << "Room Number: " << roomNumber << endl;
+        cout << "Number of Days Booked: " << numberOfDays << endl;
+    }
+
+    // Destructor
+    ~RoomBooking() {
+        cout << "\nBooking ended, room released." << endl;
+    }
+};
+
+int main() {
+    // Create an object of RoomBooking class
+    RoomBooking booking1("John Kamau", 205, 3);
+
+    // Display booking details
+    booking1.displayBooking();
+
+    return 0;
+}
