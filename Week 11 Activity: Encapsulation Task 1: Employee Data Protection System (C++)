@@ -1,0 +1,53 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Employee {
+private:
+    // Private data members
+    string employeeName;
+    string employeeID;
+    double basicSalary;
+
+public:
+    // Function to input and assign employee details
+    void setEmployeeDetails() {
+        cout << "Enter Employee Name: ";
+        getline(cin, employeeName);
+
+        cout << "Enter Employee ID: ";
+        getline(cin, employeeID);
+
+        cout << "Enter Basic Salary: ";
+        cin >> basicSalary;
+    }
+
+    // Function to calculate net salary
+    double calculateSalary() {
+        double netSalary = basicSalary + (0.10 * basicSalary);
+        return netSalary;
+    }
+
+    // Function to display employee details
+    void displayEmployeeDetails() {
+        cout << "\n===== EMPLOYEE DETAILS =====" << endl;
+        cout << "Employee Name: " << employeeName << endl;
+        cout << "Employee ID: " << employeeID << endl;
+        cout << "Basic Salary: Ksh " << basicSalary << endl;
+        cout << "Net Salary: Ksh " << calculateSalary() << endl;
+    }
+};
+
+int main() {
+    // Create an object of Employee class
+    Employee employee1;
+
+    // Set employee details
+    employee1.setEmployeeDetails();
+
+    // Display employee details
+    employee1.displayEmployeeDetails();
+
+    return 0;
+}
