@@ -1,0 +1,45 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class BankAccount {
+private:
+    string accountHolderName;
+    string accountNumber;
+    double accountBalance;
+
+public:
+    // Constructor
+    BankAccount(string name, string number, double balance) {
+        accountHolderName = name;
+        accountNumber = number;
+        accountBalance = balance;
+
+        cout << "\nAccount successfully created!" << endl;
+    }
+
+    // Function to display account details
+    void displayAccount() {
+        cout << "\n===== BANK ACCOUNT DETAILS =====" << endl;
+        cout << "Account Holder: " << accountHolderName << endl;
+        cout << "Account Number: " << accountNumber << endl;
+        cout << "Account Balance: Ksh " << accountBalance << endl;
+    }
+
+    // Destructor
+    ~BankAccount() {
+        cout << "\nAccount closed successfully." << endl;
+    }
+};
+
+int main() {
+    // Create an object of BankAccount class
+    BankAccount account1("John Kamau", "1234567890", 50000);
+
+    // Display account details
+    account1.displayAccount();
+
+    return 0;
+}
+
